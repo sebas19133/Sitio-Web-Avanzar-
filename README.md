@@ -1,18 +1,29 @@
 # Avanzar Créditos y Libranzas
 
-## Ejecutar el sitio y el backend
+El proyecto está separado en dos aplicaciones independientes:
+
+- `frontend/`: sitio estático (HTML, CSS, imágenes y JavaScript), desplegable en cualquier hosting estático.
+- `backend/`: API REST de Node.js/Express, organizada en configuración, rutas, controladores, middleware y servicios.
+
+## Desarrollo local
 
 Se requiere Node.js 20 o superior.
 
-1. Instala las dependencias con `npm install`.
-2. Copia `.env.example` a `.env`.
-3. Completa las variables SMTP en `.env` con una cuenta autorizada para enviar correo.
-4. Inicia el servidor con `npm start` y abre `http://localhost:3000`.
+1. Instala las dependencias de la API: `cd backend` y `npm install`.
+2. Copia `backend/.env.example` a `backend/.env` y configura SMTP.
+3. Inicia la API desde `backend/` con `npm start`.
+4. Sirve la carpeta `frontend/` con un servidor estático (por ejemplo, VS Code Live Server en `http://localhost:5500`).
+5. `frontend/js/config.js` contiene la URL de la API. Déjala vacía para usar la misma ruta/origen o configúrala con la URL base del backend, por ejemplo `https://api.ejemplo.com`.
+6. Configura `FRONTEND_ORIGINS=http://localhost:5500` en `backend/.env` para desarrollo.
 
-El formulario entrega los mensajes a `credilibranza.avanzar@gmail.com`. La respuesta de éxito aparece únicamente cuando el servidor SMTP acepta el correo; si faltan credenciales o falla el envío, la página informa que no se pudo enviar.
+La API ofrece `POST /api/contact` y `GET /api/health`. Los correos se entregan a `credilibranza.avanzar@gmail.com`. El frontend confirma el envío solo después de que SMTP acepta el mensaje.
 
-## Configuración de Gmail
+## Despliegue
 
-Para usar `smtp.gmail.com`, activa la verificación en dos pasos en la cuenta que enviará los correos y crea una contraseña de aplicación. Configura esa contraseña en `SMTP_PASS`, no la contraseña habitual de Gmail. Nunca publiques ni compartas el archivo `.env`; en producción configura estos valores como variables secretas del hosting.
+Despliega `frontend/` como sitio estático y ejecuta `backend/` en un hosting compatible con Node.js 20+. Configura `FRONTEND_ORIGINS` con el origen HTTPS exacto del frontend y establece las variables SMTP como secretos del hosting. Configura la URL pública de la API en `frontend/js/config.js`.
 
-Si el hosting no permite ejecutar una aplicación Node.js, será necesario desplegar este backend en un proveedor que lo permita y configurar el sitio para que `/api/contact` se dirija a este servidor bajo el mismo dominio.
+Para Gmail, activa la verificación en dos pasos y crea una contraseña de aplicación para la cuenta emisora. Guárdala en `SMTP_PASS`; nunca uses la contraseña normal ni publiques archivos `.env`. `.gitignore` excluye archivos `.env` en todos los subdirectorios.
+
+## Verificación
+
+Desde `backend/`, ejecuta `npm test` para las pruebas de validación del formulario. La API limita los envíos, restringe CORS a los orígenes configurados, limita el tamaño del JSON y valida todos los campos antes de enviar.

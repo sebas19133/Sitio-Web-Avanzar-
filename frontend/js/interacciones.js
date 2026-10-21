@@ -86,8 +86,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const formData = new FormData(contactForm);
       const payload = Object.fromEntries(formData.entries());
+      const apiBaseUrl = (window.AVANZAR_API_BASE_URL || "").replace(/\/+$/, "");
 
-      fetch("/api/contact", {
+      fetch(`${apiBaseUrl}/api/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
