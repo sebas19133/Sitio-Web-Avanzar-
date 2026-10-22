@@ -18,6 +18,19 @@ Se requiere Node.js 20 o superior.
 
 La API ofrece `POST /api/contact` y `GET /api/health`. Los correos se entregan a `credilibranza.avanzar@gmail.com`. El frontend confirma el envío solo después de que SMTP acepta el mensaje.
 
+## Organización de recursos multimedia
+
+Los recursos visuales están en `frontend/img/`, siguiendo la clasificación por páginas del material de referencia:
+
+- `00 - Interfaz/`: logotipo, iconos sociales y controles de navegación; incluye `Menu/` y `Botones sistema/`.
+- `01 - Inicio/`: banner, beneficios, publicaciones destacadas y botones de la página principal.
+- `02 - Quienes Somos/`: banner e ilustraciones institucionales.
+- `03 - Productos y Servicios/`: banner, iconos de productos y botones.
+- `04 - Blog y Noticias/`: imágenes de publicaciones y botones.
+- `05 - Contactenos/`: banner, iconos de contacto y mapa.
+
+Los iconos compartidos se incluyen en las carpetas de las páginas donde se utilizan. Se conservan también los recursos que ya usaba el sitio y que no aparecen en la referencia. Hay 128 imágenes PNG locales; actualmente no hay archivos independientes de audio ni de video.
+
 ## Despliegue
 
 Despliega `frontend/` como sitio estático y ejecuta `backend/` en un hosting compatible con Node.js 20+. Configura `FRONTEND_ORIGINS` con el origen HTTPS exacto del frontend y establece las variables SMTP como secretos del hosting. Configura la URL pública de la API en `frontend/js/config.js`.
