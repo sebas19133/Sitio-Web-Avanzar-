@@ -74,46 +74,40 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const contactForm = document.querySelector("#contactForm");
   if (contactForm) {
-    const submitButton = contactForm.querySelector("button[type='submit']");
-    const status = contactForm.querySelector("#formStatus");
+    const whatsappModal = document.querySelector("#contactWhatsAppModal");
+    const whatsappLink = document.querySelector("#contactWhatsAppLink");
 
     contactForm.addEventListener("submit", function (event) {
       event.preventDefault();
 
-      status.textContent = "";
-      status.className = "mt-3";
-      submitButton.disabled = true;
-
       const formData = new FormData(contactForm);
-      const payload = Object.fromEntries(formData.entries());
-      const apiBaseUrl = (window.AVANZAR_API_BASE_URL || "").replace(/\/+$/, "");
+      const subjectLabels = {
+        credito: "Crédito",
+        informacion: "Información",
+        otro: "Otro"
+      };
+      const subject = subjectLabels[formData.get("subject")] || "Información";
+      const message = [
+        "Hola, quiero recibir información.",
+        "",
+        `Nombre: ${formData.get("firstName")} ${formData.get("lastName")}`,
+        `Correo: ${formData.get("email")}`,
+        `WhatsApp: ${formData.get("whatsapp")}`,
+        `Asunto: ${subject}`,
+        "",
+        "Mensaje:",
+        formData.get("message")
+      ].join("\n");
+      const whatsappUrl = `https://wa.me/573159906847?text=${encodeURIComponent(message)}`;
 
-      fetch(`${apiBaseUrl}/api/contact`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      })
-        .then(async function (response) {
-          const result = await response.json().catch(function () {
-            return {};
-          });
-          if (!response.ok) {
-            throw new Error(result.message || "No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.");
-          }
-          return result;
-        })
-        .then(function (result) {
-          status.textContent = result.message;
-          status.className = "alert alert-success mt-3";
-          contactForm.reset();
-        })
-        .catch(function (error) {
-          status.textContent = error.message || "No se pudo conectar con el servicio de correo. Inténtalo de nuevo.";
-          status.className = "alert alert-danger mt-3";
-        })
-        .finally(function () {
-          submitButton.disabled = false;
-        });
+      if (whatsappLink) {
+        whatsappLink.href = whatsappUrl;
+      }
+      if (whatsappModal && window.bootstrap && window.bootstrap.Modal) {
+        window.bootstrap.Modal.getOrCreateInstance(whatsappModal).show();
+      } else {
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      }
     });
   }
 });

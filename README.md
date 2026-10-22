@@ -13,7 +13,7 @@ Se requiere Node.js 20 o superior.
 2. Copia `backend/.env.example` a `backend/.env` y configura SMTP.
 3. Inicia la API desde `backend/` con `npm start`.
 4. Sirve la carpeta `frontend/` con un servidor estático (por ejemplo, VS Code Live Server en `http://localhost:5500`).
-5. `frontend/js/config.js` contiene la URL de la API. Déjala vacía para usar la misma ruta/origen o configúrala con la URL base del backend, por ejemplo `https://api.ejemplo.com`.
+5. `frontend/js/config.js` configura automáticamente la API en `http://localhost:3000` al abrir el frontend desde `localhost` o `127.0.0.1`. En producción, déjala vacía si frontend y API comparten origen o configúrala con la URL pública del backend, por ejemplo `https://api.ejemplo.com`.
 6. Configura `FRONTEND_ORIGINS=http://localhost:5500` en `backend/.env` para desarrollo.
 
 La API ofrece `POST /api/contact` y `GET /api/health`. Los correos del formulario se entregan a `sebastian.bedoya965@gmail.com` de forma predeterminada; puedes cambiar el destinatario con `CONTACT_RECIPIENT`. El frontend confirma el envío solo después de que SMTP acepta el mensaje.
