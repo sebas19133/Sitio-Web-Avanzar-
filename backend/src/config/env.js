@@ -26,7 +26,7 @@ function loadConfig(environment = process.env) {
     port: getNumber(environment.PORT, 3000),
     frontendOrigins,
     contactRecipient:
-      environment.CONTACT_RECIPIENT || "credilibranza.avanzar@gmail.com",
+      environment.CONTACT_RECIPIENT || "sebastian.bedoya965@gmail.com",
     smtp: smtpConfigured
       ? {
           host: environment.SMTP_HOST,

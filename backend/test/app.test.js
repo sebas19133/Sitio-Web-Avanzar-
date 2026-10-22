@@ -2,6 +2,11 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { createServer } = require("node:http");
 const { createApp } = require("../src/app");
+const { loadConfig } = require("../src/config/env");
+
+test("contact recipient defaults to the test email", () => {
+  assert.equal(loadConfig({}).contactRecipient, "sebastian.bedoya965@gmail.com");
+});
 
 async function startTestServer() {
   const server = createServer(createApp({
