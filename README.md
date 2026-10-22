@@ -16,7 +16,20 @@ Se requiere Node.js 20 o superior.
 5. `frontend/js/config.js` contiene la URL de la API. Déjala vacía para usar la misma ruta/origen o configúrala con la URL base del backend, por ejemplo `https://api.ejemplo.com`.
 6. Configura `FRONTEND_ORIGINS=http://localhost:5500` en `backend/.env` para desarrollo.
 
-La API ofrece `POST /api/contact` y `GET /api/health`. Los correos se entregan a `credilibranza.avanzar@gmail.com`. El frontend confirma el envío solo después de que SMTP acepta el mensaje.
+La API ofrece `POST /api/contact` y `GET /api/health`. Los correos del formulario se entregan a `sebastian.bedoya965@gmail.com` de forma predeterminada; puedes cambiar el destinatario con `CONTACT_RECIPIENT`. El frontend confirma el envío solo después de que SMTP acepta el mensaje.
+
+## Organización de recursos multimedia
+
+Los recursos visuales están en `frontend/img/`, siguiendo la clasificación por páginas del material de referencia:
+
+- `00 - Interfaz/`: logotipo, iconos sociales y controles de navegación; incluye `Menu/` y `Botones sistema/`.
+- `01 - Inicio/`: banner, beneficios, publicaciones destacadas y botones de la página principal.
+- `02 - Quienes Somos/`: banner e ilustraciones institucionales.
+- `03 - Productos y Servicios/`: banner, iconos de productos y botones.
+- `04 - Blog y Noticias/`: imágenes de publicaciones y botones.
+- `05 - Contactenos/`: banner, iconos de contacto y mapa.
+
+Los iconos compartidos se incluyen en las carpetas de las páginas donde se utilizan. Se conservan también los recursos que ya usaba el sitio y que no aparecen en la referencia. Hay 128 imágenes PNG locales; actualmente no hay archivos independientes de audio ni de video.
 
 ## Despliegue
 
