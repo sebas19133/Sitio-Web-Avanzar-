@@ -140,11 +140,28 @@
             </div>
             <textarea class="form-control" name="message" rows="6" placeholder="Mensaje" maxlength="5000" required></textarea>
             <button type="submit" class="btn-avz-primary w-100 mt-2">ENVIAR MENSAJE</button>
-            <div id="formStatus" class="mt-3" role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
 
+    </div>
+  </div>
+
+  <div class="modal fade" id="contactWhatsAppModal" tabindex="-1" aria-labelledby="contactWhatsAppModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="contactWhatsAppModalLabel">Continúa por WhatsApp</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body" role="status" aria-live="polite">
+          Se preparó tu mensaje. En WhatsApp, revisa la información y pulsa Enviar para compartirlo.
+        </div>
+        <div class="modal-footer">
+          <a id="contactWhatsAppLink" class="btn-avz-primary" href="https://wa.me/573159906847" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
