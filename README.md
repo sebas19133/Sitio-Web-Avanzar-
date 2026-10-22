@@ -16,7 +16,7 @@ Se requiere Node.js 20 o superior.
 5. `frontend/js/config.js` configura automáticamente la API en `http://localhost:3000` al abrir el frontend desde `localhost` o `127.0.0.1`. En producción, déjala vacía si frontend y API comparten origen o configúrala con la URL pública del backend, por ejemplo `https://api.ejemplo.com`.
 6. Configura `FRONTEND_ORIGINS=http://localhost:5500` en `backend/.env` para desarrollo.
 
-La API ofrece `POST /api/contact` y `GET /api/health`. Los correos del formulario se entregan a `sebastian.bedoya965@gmail.com` de forma predeterminada; puedes cambiar el destinatario con `CONTACT_RECIPIENT`. El frontend confirma el envío solo después de que SMTP acepta el mensaje.
+La API ofrece `POST /api/contact` y `GET /api/health`. El formulario de contacto prepara un mensaje de WhatsApp con los datos ingresados; la persona debe revisar el texto y pulsar Enviar en WhatsApp para entregarlo.
 
 ## Organización de recursos multimedia
 

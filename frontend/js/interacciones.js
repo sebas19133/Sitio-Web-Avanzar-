@@ -92,7 +92,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "",
         `Nombre: ${formData.get("firstName")} ${formData.get("lastName")}`,
         `Correo: ${formData.get("email")}`,
-        `WhatsApp: ${formData.get("whatsapp")}`,
+        `Teléfono: ${formData.get("phone")}`,
         `Asunto: ${subject}`,
         "",
         "Mensaje:",
