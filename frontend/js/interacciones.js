@@ -98,7 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "Mensaje:",
         formData.get("message")
       ].join("\n");
-      const whatsappUrl = `https://wa.me/573159906847?text=${encodeURIComponent(message)}`;
+      const whatsappUrl = `https://wa.me/573022112899?text=${encodeURIComponent(message)}`;
 
       if (whatsappLink) {
         whatsappLink.href = whatsappUrl;
