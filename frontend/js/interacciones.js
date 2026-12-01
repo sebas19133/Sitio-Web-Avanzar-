@@ -76,6 +76,8 @@ document.addEventListener("DOMContentLoaded", function () {
   if (contactForm) {
     const whatsappModal = document.querySelector("#contactWhatsAppModal");
     const whatsappLink = document.querySelector("#contactWhatsAppLink");
+    const contactStatus = document.querySelector("#contactFormStatus");
+    const submitButton = contactForm.querySelector("button[type='submit']");
     const validationMessages = {
       email: {
         typeMismatch: "Ingresa un correo electrónico válido, por ejemplo nombre@dominio.com."
@@ -96,7 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
       updateValidationMessage();
     });
 
-    contactForm.addEventListener("submit", function (event) {
+    contactForm.addEventListener("submit", async function (event) {
       event.preventDefault();
 
       const emailField = contactForm.elements.email;
@@ -105,10 +107,12 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
       if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
         return;
       }
 
       const formData = new FormData(contactForm);
+      const phone = formData.get("phone");
       const subjectLabels = {
         credito: "Crédito",
         informacion: "Información",
@@ -120,21 +124,59 @@ document.addEventListener("DOMContentLoaded", function () {
         "",
         `Nombre: ${formData.get("firstName")} ${formData.get("lastName")}`,
         `Correo: ${formData.get("email")}`,
-        `Teléfono: ${formData.get("phone")}`,
+        `Teléfono: ${phone}`,
         `Asunto: ${subject}`,
         "",
         "Mensaje:",
         formData.get("message")
       ].join("\n");
       const whatsappUrl = `https://wa.me/573159906847?text=${encodeURIComponent(message)}`;
+      const payload = Object.fromEntries(formData.entries());
+      payload.whatsapp = phone;
 
       if (whatsappLink) {
         whatsappLink.href = whatsappUrl;
       }
+
+      if (submitButton) {
+        submitButton.disabled = true;
+      }
+      if (contactStatus) {
+        contactStatus.textContent = "Guardando tu solicitud...";
+      }
+
+      try {
+        const apiBaseUrl = window.AVANZAR_API_BASE_URL || "";
+        const response = await fetch(`${apiBaseUrl}/api/contact`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error(`Contact submission failed with status ${response.status}.`);
+        }
+
+        if (contactStatus) {
+          contactStatus.textContent = "Solicitud guardada. Continúa por WhatsApp para enviarla.";
+        }
+      } catch (error) {
+        console.error("No se pudo guardar la solicitud de contacto.", error);
+        if (contactStatus) {
+          contactStatus.textContent =
+            "No pudimos guardar tu solicitud. Inténtalo de nuevo más tarde.";
+        }
+        return;
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+        }
+      }
+
       if (whatsappModal && window.bootstrap && window.bootstrap.Modal) {
         window.bootstrap.Modal.getOrCreateInstance(whatsappModal).show();
       } else {
-        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        window.location.assign(whatsappUrl);
       }
     });
   }
