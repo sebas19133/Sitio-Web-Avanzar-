@@ -76,9 +76,37 @@ document.addEventListener("DOMContentLoaded", function () {
   if (contactForm) {
     const whatsappModal = document.querySelector("#contactWhatsAppModal");
     const whatsappLink = document.querySelector("#contactWhatsAppLink");
+    const validationMessages = {
+      email: {
+        typeMismatch: "Ingresa un correo electrónico válido, por ejemplo nombre@dominio.com."
+      }
+    };
+    const requiredFields = contactForm.querySelectorAll("[required]");
+
+    requiredFields.forEach(function (field) {
+      function updateValidationMessage() {
+        const messages = validationMessages[field.name];
+        const message = messages && field.validity.typeMismatch ? messages.typeMismatch : "";
+
+        field.setCustomValidity(message);
+      }
+
+      field.addEventListener("input", updateValidationMessage);
+      field.addEventListener("change", updateValidationMessage);
+      updateValidationMessage();
+    });
 
     contactForm.addEventListener("submit", function (event) {
       event.preventDefault();
+
+      const emailField = contactForm.elements.email;
+      if (emailField.validity.typeMismatch) {
+        emailField.reportValidity();
+        return;
+      }
+      if (!contactForm.checkValidity()) {
+        return;
+      }
 
       const formData = new FormData(contactForm);
       const subjectLabels = {
@@ -92,7 +120,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "",
         `Nombre: ${formData.get("firstName")} ${formData.get("lastName")}`,
         `Correo: ${formData.get("email")}`,
-        `WhatsApp: ${formData.get("whatsapp")}`,
+        `Teléfono: ${formData.get("phone")}`,
         `Asunto: ${subject}`,
         "",
         "Mensaje:",
